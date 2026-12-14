@@ -11,14 +11,8 @@ export const upcomingEvents: { title: Bi; place: Bi; date: string }[] = [
 
 // ⚠️ Sample times: replace with the temple's real aarti timings.
 export const aartiSchedule: { name: Bi; time: Bi; note?: Bi }[] = [
-  { name: { hi: 'प्रातः आरती', en: 'Morning Aarti' }, time: { hi: 'प्रातः 6:30 बजे', en: '6:30 AM' } },
-  { name: { hi: 'मध्याह्न आरती', en: 'Afternoon Aarti' }, time: { hi: 'दोपहर 12:00 बजे', en: '12:00 PM' } },
-  { name: { hi: 'संध्या आरती', en: 'Evening Aarti' }, time: { hi: 'सायं 7:00 बजे', en: '7:00 PM' } },
-  {
-    name: { hi: 'शयन आरती', en: 'Shayan Aarti' },
-    time: { hi: 'रात्रि 9:30 बजे', en: '9:30 PM' },
-    note: { hi: 'विशेष पर्वों पर समय बदल सकता है', en: 'Timing may change on special occasions' },
-  },
+  { name: { hi: 'प्रातः आरती', en: 'Morning Aarti' }, time: { hi: 'प्रातः 7:30 बजे', en: '7:30 AM' } },
+  { name: { hi: 'संध्या आरती', en: 'Evening Aarti' }, time: { hi: 'सायं 7:30 बजे', en: '7:30 PM' } },
 ];
 
 // Aarti text: each item is either a stanza (lines) or the refrain (टेक).
