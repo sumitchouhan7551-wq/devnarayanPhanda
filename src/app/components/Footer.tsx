@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Heart } from 'lucide-react';
+import { Link } from 'react-router';
 
 export function Footer() {
   const scrollToTop = () => {
@@ -31,46 +32,10 @@ export function Footer() {
           >
             <h3 className="text-xl font-bold mb-4">त्वरित लिंक</h3>
             <ul className="space-y-2">
-              <li>
-                <button
-                  onClick={() =>
-                    document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
-                  }
-                  className="text-white/90 hover:text-white transition-colors"
-                >
-                  होम
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() =>
-                    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
-                  }
-                  className="text-white/90 hover:text-white transition-colors"
-                >
-                  परिचय
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() =>
-                    document.getElementById('temple')?.scrollIntoView({ behavior: 'smooth' })
-                  }
-                  className="text-white/90 hover:text-white transition-colors"
-                >
-                  मंदिर
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() =>
-                    document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' })
-                  }
-                  className="text-white/90 hover:text-white transition-colors"
-                >
-                  आयोजन
-                </button>
-              </li>
+             <li><Link to="/" className="text-white/90 hover:text-white transition-colors">होम</Link></li>
+<li><Link to="/about" className="text-white/90 hover:text-white transition-colors">परिचय</Link></li>
+<li><Link to="/temple" className="text-white/90 hover:text-white transition-colors">मंदिर</Link></li>
+<li><Link to="/events" className="text-white/90 hover:text-white transition-colors">आयोजन</Link></li>
             </ul>
           </motion.div>
 
