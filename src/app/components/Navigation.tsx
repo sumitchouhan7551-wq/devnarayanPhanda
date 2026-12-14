@@ -2,11 +2,13 @@ import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Languages } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLang } from '../i18n';
+import { useNavigate } from 'react-router';
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const { t, toggle, lang } = useLang();
+  const navigate = useNavigate();
 
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -51,16 +53,10 @@ export function Navigation() {
     };
   }, []);
 
-  const scrollToSection = (id: string) => {
-    setIsOpen(false);
-    if (scrollTimerRef.current !== null) {
-      window.clearTimeout(scrollTimerRef.current);
-    }
-    scrollTimerRef.current = window.setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      scrollTimerRef.current = null;
-    }, 50);
-  };
+ const scrollToSection = (id: string) => {
+  setIsOpen(false);
+  navigate(id === 'home' ? '/' : `/${id}`);
+};
 
   const navItems = [
     { id: 'home', icon: '🏠', label: t('होम', 'Home') },
