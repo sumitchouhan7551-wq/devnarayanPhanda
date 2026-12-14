@@ -1,12 +1,13 @@
 
 import { useEffect, useState } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
-import { upcomingEvents } from '../data';
+import { useUpcomingEvents } from '../useEvents';
 import { useLang } from '../i18n';
 import { ShareButtons } from './ShareButtons';
 
 export function EventBanner() {
   const { t, lang } = useLang();
+  const upcomingEvents = useUpcomingEvents();
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
