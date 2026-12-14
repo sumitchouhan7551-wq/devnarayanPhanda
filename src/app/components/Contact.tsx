@@ -123,7 +123,7 @@ export function Contact() {
                 </a>
 
                 <a
-  href="https://www.youtube.com/@DevnarayanDhamPhandaany"
+ href="https://www.youtube.com/@DevnarayanDhamPhanda"
   target="_blank"
   rel="noopener noreferrer"
   className="flex items-center gap-4 bg-white/20 hover:bg-white/30 rounded-xl p-4 transition-colors"
