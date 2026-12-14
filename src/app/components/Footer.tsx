@@ -60,7 +60,7 @@ export function Footer() {
           className="border-t border-white/30 pt-8 text-center"
         >
           <p className="text-white/90 flex items-center justify-center gap-2 flex-wrap">
-            © 2025 देव दरबार फंदा | Made with{' '}
+           © {new Date().getFullYear()} देव दरबार फंदा | Made with{' '}
             <Heart size={16} className="text-red-300 fill-red-300" /> for श्री देवनारायण भगवान
           </p>
           <p className="text-white/80 text-sm mt-2">
