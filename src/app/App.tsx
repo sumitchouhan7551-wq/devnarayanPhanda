@@ -18,7 +18,9 @@ import { Location } from './components/Location';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Chatbot } from './components/Chatbot';
+
 import { Admin } from './components/Admin';
+import { NoticeBar } from './components/NoticeBar';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -61,6 +63,8 @@ function YoutubeButton() {
 function Home() {
   return (
     <>
+      <NoticeBar />
+<Hero />
       <Hero />
       <section className="py-10 bg-orange-50">
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-6">
