@@ -16,6 +16,8 @@ export default defineConfig({
     alias: {
       // Alias @ to the src directory
       '@': path.resolve(__dirname, './src'),
+      // Resolve Figma Make virtual assets from the root assets directory
+      'figma:asset': path.resolve(__dirname, './assets'),
     },
   },
 
