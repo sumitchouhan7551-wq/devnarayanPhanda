@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Phone, Mail, Facebook, Instagram, MessageCircle } from 'lucide-react';
+import { Phone, Mail, Facebook, Instagram, MessageCircle, Youtube } from 'lucide-react';
 
 export function Contact() {
   return (
@@ -121,6 +121,23 @@ export function Contact() {
                     <p className="text-sm text-white/90">WhatsApp ग्रुप में शामिल हों</p>
                   </div>
                 </a>
+
+                <a
+  href="https://www.youtube.com/@DevnarayanDhamPhandaany"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="flex items-center gap-4 bg-white/20 hover:bg-white/30 rounded-xl p-4 transition-colors"
+>
+  <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+    <Youtube className="text-orange-600" size={24} />
+  </div>
+  <div>
+    <h4 className="font-bold text-lg">YouTube</h4>
+    <p className="text-sm text-white/90">हमारे YouTube चैनल पर कथा और आरती देखें</p>
+  </div>
+</a>
+
+                
               </div>
 
               <div className="mt-8 pt-8 border-t border-white/30">
