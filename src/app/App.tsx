@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { HashRouter, Routes, Route, Outlet, Navigate, useLocation } from 'react-router';
+import { Analytics } from '@vercel/analytics/react';
 import { Youtube } from 'lucide-react';
 import { LangProvider, useLang } from './i18n';
 import { youtubeChannel } from './data';
@@ -96,6 +97,7 @@ export default function App() {
           </Route>
         </Routes>
       </HashRouter>
+      <Analytics />
     </LangProvider>
   );
 }
