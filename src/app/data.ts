@@ -215,7 +215,7 @@ export const historyItems: { icon: string; title: Bi; text: Bi }[] = [
 ];
 
 // ---- YouTube ----
-export const youtubeChannel = 'https://www.youtube.com/@DevnarayanDhamPhandaany';
+export const youtubeChannel = 'https://www.youtube.com/@DevnarayanDhamPhanda';
 
 // ---- Festivals (by tithi, so no yearly date changes) ----
 export const festivals: { name: Bi; when: Bi; note?: Bi }[] = [
