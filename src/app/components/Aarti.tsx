@@ -1,15 +1,28 @@
 import { useState } from 'react';
 import { Sunrise, Sun, Sunset, Moon, BookOpen, ChevronUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { aartiSchedule, aartiText, aartiTitle, aartiRefrain } from '../data';
+import { aartiText, aartiTitle, aartiRefrain } from '../data';
+import { useAartiSchedule } from '../useSettings';
 import { useLang } from '../i18n';
 import { ShareButtons } from './ShareButtons';
 
 const icons = [Sunrise, Sun, Sunset, Moon];
 
+const pickIcon = (hour: number | undefined, i: number) => {
+  if (hour === undefined) return icons[i % icons.length];
+  if (hour < 10) return Sunrise;
+  if (hour < 16) return Sun;
+  if (hour < 20) return Sunset;
+  return Moon;
+};
+
+const sizes = ['text-base', 'text-lg', 'text-xl', 'text-2xl'];
+
 export function Aarti({ defaultOpen = false }: { defaultOpen?: boolean }) {
   const { t, lang } = useLang();
   const [showText, setShowText] = useState(defaultOpen);
+  const schedule = useAartiSchedule();
+  const [sizeIdx, setSizeIdx] = useState(1);
 
   return (
     <section id="aarti" className="py-20 bg-gradient-to-b from-white to-orange-50">
@@ -21,8 +34,8 @@ export function Aarti({ defaultOpen = false }: { defaultOpen?: boolean }) {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {aartiSchedule.map((a, i) => {
-            const Icon = icons[i % icons.length];
+          {schedule.map((a, i) => {
+            const Icon = pickIcon(a.hour, i);
             return (
               <motion.div
                 key={i}
@@ -63,6 +76,27 @@ export function Aarti({ defaultOpen = false }: { defaultOpen?: boolean }) {
                 className="overflow-hidden"
               >
                 <div className="bg-white rounded-2xl shadow-xl p-6 md:p-10 mt-6 border-t-4 border-orange-500">
+                  <div className="flex justify-center items-center gap-2 mb-6">
+                    <button
+                      type="button"
+                      onClick={() => setSizeIdx((i) => Math.max(0, i - 1))}
+                      disabled={sizeIdx === 0}
+                      aria-label={t('अक्षर छोटे करें', 'Smaller text')}
+                      className="px-3 py-1 rounded-full bg-orange-100 text-orange-700 disabled:opacity-40"
+                    >
+                      A−
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSizeIdx((i) => Math.min(sizes.length - 1, i + 1))}
+                      disabled={sizeIdx === sizes.length - 1}
+                      aria-label={t('अक्षर बड़े करें', 'Larger text')}
+                      className="px-3 py-1 rounded-full bg-orange-100 text-orange-700 disabled:opacity-40"
+                    >
+                      A+
+                    </button>
+                  </div>
+
                   <h3 className="text-2xl md:text-3xl font-bold text-orange-600 text-center mb-8">
                     {aartiTitle[lang]}
                   </h3>
@@ -80,7 +114,7 @@ export function Aarti({ defaultOpen = false }: { defaultOpen?: boolean }) {
                           {aartiRefrain}
                         </p>
                       ) : (
-                        <p key={i} className="text-lg text-gray-800 leading-loose">
+                        <p key={i} className={`${sizes[sizeIdx]} text-gray-800 leading-loose`}>
                           {part.lines.map((line, j) => (
                             <span key={j} className="block">
                               {line}
