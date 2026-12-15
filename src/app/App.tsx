@@ -64,7 +64,7 @@ function Home() {
   return (
     <>
       <NoticeBar />
-<Hero />
+
       <Hero />
       <section className="py-10 bg-orange-50">
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-6">
