@@ -195,12 +195,14 @@ export const historyItems: { icon: string; title: Bi; text: Bi }[] = [
         '• देवमाली (ब्यावर, अजमेर): इसे सबसे प्राचीन देवरा माना जाता है।\n' +
         '• देवधाम जोधपुरिया (निवाई, टोंक): गुर्जर समाज का प्रमुख तीर्थ।\n' +
         '• देव डूंगरी (चित्तौड़गढ़): पहाड़ी पर स्थित पावन स्थल।\n\n' +
+        '• देवझरी धाम मामा मालवा गोठा नगरी खारीखेड़ा रन्थभँवर, शाजापुर (मध्य प्रदेश)।\n\n' +
         'देवनारायण जी के देवरों में परंपरागत रूप से प्रतिमा के स्थान पर ईंटों की पूजा की जाती है।',
       en:
         '• Asind (Bhilwara): the main dham at Sawai Bhoj on the banks of the Khari river. A big fair is held here every year on Bhadrapad Shukla Saptami.\n' +
         '• Devmali (Beawar, Ajmer): regarded as the oldest devra.\n' +
         '• Devdham Jodhpuriya (Niwai, Tonk): a major pilgrimage site of the Gurjar community.\n' +
         '• Dev Dungri (Chittorgarh): a sacred site on a hilltop.\n\n' +
+        '• Devjhari Dham Mama Malwa Gotha Nagari Kharikheda Ranthbhanwar, Shajapur (Madhya Pradesh).\n\n' +
         'In Devnarayan devras, bricks are traditionally worshipped in place of an idol.',
     },
   },
