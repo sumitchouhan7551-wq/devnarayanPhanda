@@ -15,14 +15,15 @@ import { Aarti } from './components/Aarti';
 import { Festivals } from './components/Festivals';
 import { Events } from './components/Events';
 import { Gallery } from './components/Gallery';
+import { Guestbook } from './components/Guestbook';
 import { Location } from './components/Location';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Chatbot } from './components/Chatbot';
+import { InstallPrompt } from './components/InstallPrompt';
 
 import { Admin } from './components/Admin';
 import { NoticeBar } from './components/NoticeBar';
-import { Guestbook } from './components/Guestbook';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -40,6 +41,7 @@ function Layout() {
       <main><Outlet /></main>
       <Footer />
       <Chatbot />
+      <InstallPrompt />
     </div>
   );
 }
@@ -95,10 +97,10 @@ export default function App() {
             <Route path="festivals" element={<Page><Festivals /></Page>} />
             <Route path="events" element={<Page><Events /></Page>} />
             <Route path="gallery" element={<Page><Gallery /></Page>} />
+            <Route path="guestbook" element={<Page><Guestbook /></Page>} />
             <Route path="location" element={<Page><Location /></Page>} />
             <Route path="contact" element={<Page><Contact /></Page>} />
             <Route path="admin" element={<Page><Admin /></Page>} />
-            <Route path="guestbook" element={<Page><Guestbook /></Page>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
@@ -107,3 +109,4 @@ export default function App() {
     </LangProvider>
   );
 }
+
