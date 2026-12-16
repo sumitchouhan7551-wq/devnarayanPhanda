@@ -219,15 +219,7 @@ export const youtubeChannel = 'https://www.youtube.com/@DevnarayanDhamPhanda';
 
 // ---- Festivals (by tithi, so no yearly date changes) ----
 export const festivals: { name: Bi; when: Bi; note?: Bi }[] = [
-  {
-    name: { hi: 'आसींद मेला', en: 'Asind Fair' },
-    when: { hi: 'भाद्रपद शुक्ल सप्तमी', en: 'Bhadrapad Shukla Saptami' },
-    note: { hi: 'मुख्य धाम आसींद (भीलवाड़ा) में प्रतिवर्ष मेला', en: 'Yearly fair at the main dham, Asind (Bhilwara)' },
-  },
-  {
-    name: { hi: 'मकर संक्रांति', en: 'Makar Sankranti' },
-    when: { hi: 'जनवरी', en: 'January' },
-  },
+  
   {
     name: { hi: 'फंदा मंदिर प्राण प्रतिष्ठा दिवस', en: 'Phanda Temple Pran Pratishtha Day' },
     when: { hi: 'वैशाख सुदी छठ', en: 'Vaishakh Sudi Chhath' },
