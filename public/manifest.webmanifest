@@ -1,0 +1,19 @@
+{
+  "name": "देव दरबार फंदा",
+  "short_name": "देव दरबार",
+  "description": "श्री देवनारायण मंदिर, हरि हर नगर, फंदा कला, भोपाल। आरती, आयोजन, फोटो और अतिथि पुस्तिका।",
+  "lang": "hi",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF6E5",
+  "theme_color": "#E4580B",
+  "categories": ["lifestyle", "education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
