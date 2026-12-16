@@ -98,8 +98,8 @@ export default function App() {
             <Route path="location" element={<Page><Location /></Page>} />
             <Route path="contact" element={<Page><Contact /></Page>} />
             <Route path="admin" element={<Page><Admin /></Page>} />
-            <Route path="*" element={<Navigate to="/" replace />} />
             <Route path="guestbook" element={<Page><Guestbook /></Page>} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
       </HashRouter>
