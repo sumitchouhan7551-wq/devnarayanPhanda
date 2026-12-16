@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
-import devnarayanImage from 'figma:asset/5ce3639e0ca3ed3a8ade0544e48f993549519a84.png';
+const devnarayanImg =
+  'https://res.cloudinary.com/fsbootdu/image/upload/v1797409061/vhwayt32xxknalcm3khf.jpg';
 
 export function About() {
   const aboutImages = [
