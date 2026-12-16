@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
-const devnarayanImg =
+
+const devnarayanImage =
   'https://res.cloudinary.com/fsbootdu/image/upload/v1797409061/vhwayt32xxknalcm3khf.jpg';
 
 export function About() {
