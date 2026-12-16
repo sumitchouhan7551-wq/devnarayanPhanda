@@ -1,12 +1,17 @@
-import { useState } from 'react';
+
+import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, Users, Music } from 'lucide-react';
 import { Lightbox } from './Lightbox';
+import { useLightboxHistory } from '../useLightboxHistory';
 
 export function Events() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentImages, setCurrentImages] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  const closeNow = useCallback(() => setLightboxOpen(false), []);
+  const { markOpen, requestClose } = useLightboxHistory(lightboxOpen, closeNow);
 
   const event2025Images = [
     'https://i.postimg.cc/rmc9C9xp/IMG_0454.jpg',
@@ -26,11 +31,10 @@ export function Events() {
     setCurrentImages(images);
     setCurrentIndex(index);
     setLightboxOpen(true);
+    markOpen();
   };
 
-  const closeLightbox = () => {
-    setLightboxOpen(false);
-  };
+  const closeLightbox = () => requestClose();
 
   const navigateLightbox = (direction: 'prev' | 'next') => {
     if (direction === 'prev') {
