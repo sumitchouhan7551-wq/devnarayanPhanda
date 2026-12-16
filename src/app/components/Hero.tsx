@@ -1,5 +1,7 @@
 import { motion } from 'motion/react';
-import devnarayanImage from '../../../assets/5ce3639e0ca3ed3a8ade0544e48f993549519a84.png';
+
+const devnarayanImage =
+  'https://res.cloudinary.com/fsbootdu/image/upload/v1797408574/i3z9pn2iubeurcxedvt5.jpg';
 
 export function Hero() {
   return (
