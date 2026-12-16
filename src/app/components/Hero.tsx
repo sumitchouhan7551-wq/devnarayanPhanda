@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
-//import devnarayanImage from 'figma:asset/5ce3639e0ca3ed3a8ade0544e48f993549519a84.png';
-import devnarayanImage from '../../../assets/5ce3639e0ca3ed3a8ade0544e48f993549519a84.png';
+
+// Yahan apni photo ka Cloudinary URL (ya public folder ka path jaise '/hero.png') dalein:
+const devnarayanImage = 'https://res.cloudinary.com/fsbootdu/image/upload/v1700000000/APKI_PHOTO.jpg';
 
 export function Hero() {
   return (
