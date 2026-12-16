@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, type MouseEvent } from 'react';
+
+import { useState, useEffect, useRef, useCallback, type MouseEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Heart } from 'lucide-react';
 import { collection, doc, onSnapshot, setDoc, increment } from 'firebase/firestore';
@@ -8,6 +9,7 @@ import { PhotoShare } from './PhotoShare';
 import { legacyGallery } from '../legacyGallery';
 import { sized } from '../cloudinary';
 import { useLang } from '../i18n';
+import { useLightboxHistory } from '../useLightboxHistory';
 
 type Photo = { id: string; url: string; caption?: string; order: number };
 
@@ -22,6 +24,8 @@ export function Gallery() {
   const [photos, setPhotos] = useState<Photo[]>(fallback);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const closeNow = useCallback(() => setLightboxOpen(false), []);
+  const { markOpen, requestClose } = useLightboxHistory(lightboxOpen, closeNow);
 
   // ---- Photos (live from Firestore) ----
   useEffect(
@@ -138,6 +142,7 @@ export function Gallery() {
                 onClick={() => {
                   setCurrentIndex(index);
                   setLightboxOpen(true);
+                  markOpen();
                 }}
               >
                 <img
@@ -178,7 +183,7 @@ export function Gallery() {
           <Lightbox
             images={photos.map((p) => sized(p.url, 1600))}
             currentIndex={currentIndex}
-            onClose={() => setLightboxOpen(false)}
+            onClose={requestClose}
             onNavigate={navigateLightbox}
           />
         )}
