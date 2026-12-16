@@ -3,6 +3,7 @@ import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } fr
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase';
 import type { RawAarti } from '../useSettings';
+import { AdminModeration } from './AdminModeration';
 
 const field = 'w-full border rounded-lg px-3 py-2';
 const card = 'max-w-lg mx-auto bg-white rounded-2xl shadow-xl p-6 space-y-3';
@@ -151,6 +152,7 @@ export function Admin() {
               </button>
               <button onClick={saveAarti} className={btn}>Save aarti timings</button>
             </div>
+            <AdminModeration />
           </>
         )}
       </div>
