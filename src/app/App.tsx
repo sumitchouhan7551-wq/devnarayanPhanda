@@ -22,6 +22,7 @@ import { Chatbot } from './components/Chatbot';
 
 import { Admin } from './components/Admin';
 import { NoticeBar } from './components/NoticeBar';
+import { Guestbook } from './components/Guestbook';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -98,6 +99,7 @@ export default function App() {
             <Route path="contact" element={<Page><Contact /></Page>} />
             <Route path="admin" element={<Page><Admin /></Page>} />
             <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="guestbook" element={<Page><Guestbook /></Page>} />
           </Route>
         </Routes>
       </HashRouter>
