@@ -18,20 +18,8 @@ const readLast = () => {
   }
 };
 
-// Short bell sound made in the browser, so no audio file is needed
 function ringBell() {
-  const ctx = new AudioContext();
-  [660, 1320, 1980].forEach((freq, i) => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.25 / (i + 1), ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 2);
-  });
-  setTimeout(() => ctx.close(), 2200);
+  new Audio(`${import.meta.env.BASE_URL}bell.mp3`).play().catch(() => {});
 }
 
 export function VirtualDiya() {
