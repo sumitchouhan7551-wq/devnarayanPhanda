@@ -21,6 +21,7 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Chatbot } from './components/Chatbot';
 import { InstallPrompt } from './components/InstallPrompt';
+import { VirtualDiya } from './components/VirtualDiya';
 
 import { Admin } from './components/Admin';
 import { NoticeBar } from './components/NoticeBar';
@@ -70,6 +71,7 @@ function Home() {
       <NoticeBar />
 
       <Hero />
+      <VirtualDiya />
       <section className="py-10 bg-orange-50">
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-6">
           <EventBanner />
@@ -98,6 +100,7 @@ export default function App() {
             <Route path="events" element={<Page><Events /></Page>} />
             <Route path="gallery" element={<Page><Gallery /></Page>} />
             <Route path="guestbook" element={<Page><Guestbook /></Page>} />
+            <Route path="diya" element={<Page><VirtualDiya /></Page>} />
             <Route path="location" element={<Page><Location /></Page>} />
             <Route path="contact" element={<Page><Contact /></Page>} />
             <Route path="admin" element={<Page><Admin /></Page>} />
