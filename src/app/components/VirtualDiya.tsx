@@ -19,7 +19,35 @@ const readLast = () => {
 };
 
 function ringBell() {
-  new Audio(`${import.meta.env.BASE_URL}bell.mp3`).play().catch(() => {});
+  const ctx = new AudioContext();
+  const now = ctx.currentTime;
+
+  // Temple bell harmonic ratios (gives a realistic metallic ring)
+  const partials = [
+    { freq: 520, gain: 0.32, decay: 3.5 },
+    { freq: 1040, gain: 0.22, decay: 2.8 },
+    { freq: 1420, gain: 0.14, decay: 2.2 },
+    { freq: 2110, gain: 0.09, decay: 1.6 },
+    { freq: 2980, gain: 0.05, decay: 1.1 },
+  ];
+
+  partials.forEach(({ freq, gain: peak, decay }) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+
+    // Quick strike attack, smooth long tail
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(peak, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + decay + 0.05);
+  });
+
+  setTimeout(() => ctx.close(), 3800);
 }
 
 export function VirtualDiya() {
