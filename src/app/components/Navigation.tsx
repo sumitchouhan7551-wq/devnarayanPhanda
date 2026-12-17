@@ -64,9 +64,11 @@ export function Navigation() {
     { id: 'history', icon: '📜', label: t('इतिहास', 'History') },
     { id: 'temple', icon: '🛕', label: t('मंदिर', 'Temple') },
     { id: 'aarti', icon: '🪔', label: t('आरती', 'Aarti') },
+        { id: 'gallery', icon: '🖼️', label: t('गैलरी', 'Gallery') },
+    { id: 'diya', icon: '🪔', label: t('दीप अर्पण', 'Offer a diya') },
     { id: 'festivals', icon: '🗓️', label: t('पर्व', 'Festivals') },
     { id: 'events', icon: '🎉', label: t('आयोजन', 'Events') },
-    { id: 'gallery', icon: '🖼️', label: t('गैलरी', 'Gallery') },
+
     { id: 'guestbook', icon: '📝', label: t('अतिथि पुस्तिका', 'Guestbook') },
     { id: 'panchang', icon: '🌙', label: t('पंचांग', 'Panchang') },
     { id: 'location', icon: '📍', label: t('स्थान', 'Location') },
