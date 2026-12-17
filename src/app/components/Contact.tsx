@@ -39,7 +39,7 @@ export function Contact() {
                   <div>
                     <h4 className="text-lg font-bold text-gray-800 mb-1">फोन</h4>
                     <a href="tel:+919399863108" className="text-gray-600 hover:text-orange-600 transition-colors block">+91 93998 63108</a>
-                    <a href="tel:+917974467551" className="text-gray-600 hover:text-orange-600 transition-colors block">+91 79744 67551</a>
+                    <a href="tel:+917049397998" className="text-gray-600 hover:text-orange-600 transition-colors block">+91 70493 97998</a>
                   </div>
                 </div>
 
@@ -49,7 +49,7 @@ export function Contact() {
                   </div>
                   <div>
                     <h4 className="text-lg font-bold text-gray-800 mb-1">ईमेल</h4>
-                    <a href="mailto:sumitchouhan7551@gmail.com" className="text-gray-600 hover:text-orange-600 transition-colors break-all">sumitchouhan7551@gmail.com</a>
+                    <a href="mailto:info@bakhultech.com" className="text-gray-600 hover:text-orange-600 transition-colors break-all">info@bakhultech.com</a>
                   </div>
                 </div>
               </div>
