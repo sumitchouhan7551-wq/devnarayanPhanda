@@ -1,13 +1,9 @@
 import { motion } from 'motion/react';
 import { MapPin, Clock, Calendar } from 'lucide-react';
+import { usePhotos } from '../usePhotos';
 
 export function Temple() {
-  const templeImages = [
-    'https://i.postimg.cc/m2Dh1Fzt/0L1A0661.jpg',
-    'https://i.postimg.cc/SKbLkGZv/0L1A0512(1).jpg',
-    'https://i.postimg.cc/W4mG3JCq/0L1A0654.jpg',
-    'https://i.postimg.cc/sDNxYD7g/0L1A0509(1).jpg',
-  ];
+  const templeImages = usePhotos('temple');
 
   return (
     <section id="temple" className="py-20 bg-gradient-to-b from-orange-50 to-white">
