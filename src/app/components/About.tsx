@@ -1,14 +1,8 @@
 import { motion } from 'motion/react';
-
-const devnarayanImage =
-  'https://res.cloudinary.com/fsbootdu/image/upload/v1797409061/vhwayt32xxknalcm3khf.jpg';
+import { usePhotos } from '../usePhotos';
 
 export function About() {
-  const aboutImages = [
-    devnarayanImage,
-    'https://i.postimg.cc/BbbLwvTT/1770281303279.jpg',
-    'https://i.postimg.cc/6QxVthHM/0L1A6612.jpg',
-  ];
+  const aboutImages = usePhotos('about');
 
   return (
     <section id="about" className="py-20 bg-gradient-to-b from-white to-orange-50">
