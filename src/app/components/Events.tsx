@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, Users, Music } from 'lucide-react';
 import { Lightbox } from './Lightbox';
 import { useLightboxHistory } from '../useLightboxHistory';
+import { usePhotos } from '../usePhotos';
 
 export function Events() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -13,19 +14,8 @@ export function Events() {
   const closeNow = useCallback(() => setLightboxOpen(false), []);
   const { markOpen, requestClose } = useLightboxHistory(lightboxOpen, closeNow);
 
-  const event2025Images = [
-    'https://i.postimg.cc/rmc9C9xp/IMG_0454.jpg',
-    'https://i.postimg.cc/2852KTJQ/0L1A6615.jpg',
-    'https://i.postimg.cc/j5szJSY4/IMG_9117.jpg',
-    'https://i.postimg.cc/KYh7x59w/IMG_0795.jpg',
-  ];
-
-  const event2024Images = [
-    'https://i.postimg.cc/QMvdbJR6/IMG_20251227_132121056_HDR_AE.jpg',
-    'https://i.postimg.cc/C5gLyLMh/IMG_20251229_153632451.jpg',
-    'https://i.postimg.cc/1t65YNQJ/IMG_20251230_122653445.jpg',
-    'https://i.postimg.cc/VN2kRW3B/IMG_20251227_155600064_HDR_AE.jpg',
-  ];
+const event2025Images = usePhotos('event2025');
+  const event2024Images = usePhotos('event2024');
 
   const openLightbox = (images: string[], index: number) => {
     setCurrentImages(images);
