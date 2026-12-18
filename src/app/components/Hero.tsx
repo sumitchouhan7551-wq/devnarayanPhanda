@@ -1,9 +1,8 @@
 import { motion } from 'motion/react';
-
-const devnarayanImage =
-  'https://res.cloudinary.com/fsbootdu/image/upload/v1797408574/i3z9pn2iubeurcxedvt5.jpg';
+import { usePhotos } from '../usePhotos';
 
 export function Hero() {
+  const [devnarayanImage] = usePhotos('hero');
   return (
     <section
       id="home"
