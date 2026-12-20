@@ -93,7 +93,7 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="about" element={<Page><About /></Page>} />
            <Route path="history" element={<Page><History defaultOpen /></Page>} />
-            <Route path="temple" element={<Page><Temple /></Page>} />
+           <Route path="temple" element={<Page><Temple defaultOpen /></Page>} />
             <Route path="aarti" element={<Page><Aarti defaultOpen /></Page>} />
             <Route path="panchang" element={<Page><section className="py-10 bg-orange-50"><div className="container mx-auto px-4 max-w-xl"><Panchang /></div></section></Page>} />
             <Route path="festivals" element={<Page><Festivals /></Page>} />
