@@ -138,3 +138,15 @@ export function Temple({ defaultOpen = false }: { defaultOpen?: boolean }) {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
                         <p className="text-white p-4 font-medium">मंदिर दृश्य {index + 1}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
