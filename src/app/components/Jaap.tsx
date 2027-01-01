@@ -130,20 +130,95 @@ export function Jaap() {
           );
         })}
         <circle cx="200" cy="200" r="118" fill="none" stroke="#7c4a1e" />
-        <motion.text
+
+        {/* Stylized Hanuman Ji standing on a lotus */}
+        <motion.g
           key={count}
-          x="200"
-          y="205"
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fontSize="110"
-          fill="#fbbf24"
-          initial={still ? false : { scale: 1.15, opacity: 0.6 }}
+          initial={still ? false : { scale: 1.06, opacity: 0.85 }}
           animate={{ scale: 1, opacity: 1 }}
-          style={{ originX: '50%', originY: '50%' }}
+          transition={{ duration: 0.35 }}
+          style={{ transformOrigin: '200px 200px' }}
         >
-          ॐ
-        </motion.text>
+          {/* Tail */}
+          <path
+            d="M188 232 C142 232, 134 156, 166 122 C174 114, 184 118, 178 128 C173 136, 164 134, 166 127"
+            fill="none"
+            stroke="#c84b18"
+            strokeWidth="5.5"
+            strokeLinecap="round"
+          />
+
+          {/* Soft golden halo behind head */}
+          <circle cx="200" cy="144" r="30" fill="#fbbf24" opacity="0.14" />
+
+          {/* Legs */}
+          <rect x="186" y="256" width="11" height="24" rx="5" fill="#e56b2e" />
+          <rect x="203" y="256" width="11" height="24" rx="5" fill="#e56b2e" />
+          {/* Feet */}
+          <ellipse cx="190" cy="280" rx="8" ry="4" fill="#f38d4c" />
+          <ellipse cx="210" cy="280" rx="8" ry="4" fill="#f38d4c" />
+
+          {/* Lotus pedestal */}
+          <ellipse cx="200" cy="287" rx="36" ry="9" fill="#9d174d" opacity="0.6" />
+          <path d="M168 286 Q178 274 188 285 Z" fill="#ec4899" />
+          <path d="M232 286 Q222 274 212 285 Z" fill="#ec4899" />
+          <path d="M180 288 Q190 272 200 286 Z" fill="#f472b6" />
+          <path d="M220 288 Q210 272 200 286 Z" fill="#f472b6" />
+          <path d="M192 289 Q200 274 208 289 Z" fill="#fbcfe8" />
+
+          {/* Dhoti (crimson/maroon with gold border) */}
+          <path d="M180 212 L220 212 L225 258 L175 258 Z" fill="#881337" />
+          <rect x="179" y="210" width="42" height="6" rx="3" fill="#fbbf24" />
+          <rect x="175" y="253" width="50" height="4" rx="2" fill="#fbbf24" />
+          <path d="M200 216 L200 255" stroke="#fbbf24" strokeWidth="1.5" opacity="0.6" />
+
+          {/* Arms */}
+          {/* Left arm */}
+          <path d="M180 172 L168 214" stroke="#e56b2e" strokeWidth="10" strokeLinecap="round" />
+          {/* Right arm holding gada */}
+          <path d="M220 172 L239 196 L248 180" fill="none" stroke="#e56b2e" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+
+          {/* Torso */}
+          <path d="M179 166 Q200 160 221 166 L218 212 L182 212 Z" fill="#e56b2e" />
+
+          {/* Golden sacred thread (Janeu) */}
+          <path d="M184 166 Q198 190 217 211" fill="none" stroke="#fde68a" strokeWidth="2.5" />
+
+          {/* Garland / Mala */}
+          <path d="M186 165 Q200 198 214 165" fill="none" stroke="#fbbf24" strokeWidth="4" strokeDasharray="4 2" />
+
+          {/* Ears & Earrings */}
+          <circle cx="182" cy="146" r="5" fill="#e56b2e" />
+          <circle cx="218" cy="146" r="5" fill="#e56b2e" />
+          <circle cx="181" cy="153" r="3" fill="#fbbf24" />
+          <circle cx="219" cy="153" r="3" fill="#fbbf24" />
+
+          {/* Head */}
+          <circle cx="200" cy="146" r="17" fill="#e56b2e" />
+          {/* Face snout */}
+          <ellipse cx="200" cy="151" rx="10" ry="7" fill="#f7b179" />
+          {/* Eyes */}
+          <circle cx="194" cy="143" r="2" fill="#2b1206" />
+          <circle cx="206" cy="143" r="2" fill="#2b1206" />
+          {/* Tilak */}
+          <path d="M200 132 L198 139 L202 139 Z" fill="#fde047" />
+          <circle cx="200" cy="138" r="1.4" fill="#dc2626" />
+          {/* Gentle smile */}
+          <path d="M196 153 Q200 156 204 153" fill="none" stroke="#7c2d12" strokeWidth="1.5" strokeLinecap="round" />
+
+          {/* Golden Crown (Mukut) */}
+          <path d="M183 135 L188 118 L195 123 L200 104 L205 123 L212 118 L217 135 Z" fill="#fbbf24" stroke="#b45309" strokeWidth="1" />
+          <rect x="182" y="133" width="36" height="5" rx="2.5" fill="#f59e0b" />
+          <circle cx="200" cy="102" r="3" fill="#fde047" />
+
+          {/* Gada (Mace) */}
+          <g transform="rotate(14 248 180)">
+            <line x1="248" y1="196" x2="248" y2="146" stroke="#b45309" strokeWidth="4" strokeLinecap="round" />
+            <circle cx="248" cy="138" r="11" fill="#fbbf24" stroke="#b45309" strokeWidth="1.5" />
+            <circle cx="248" cy="126" r="3" fill="#fde047" />
+            <path d="M238 138 L258 138" stroke="#b45309" strokeWidth="1.2" opacity="0.6" />
+          </g>
+        </motion.g>
       </svg>
 
       <p className="text-4xl font-bold tabular-nums my-4" aria-live="polite">
