@@ -5,7 +5,7 @@ export const upcomingEvents: { title: Bi; place: Bi; date: string }[] = [
   {
     title: { hi: 'श्री राम स्थापना दिवस महोत्सव', en: 'Shri Ram Sthapana Diwas Mahotsav' },
     place: { hi: 'हरि हर नगर, फंदा कला, भोपाल', en: 'Hari Har Nagar, Phanda Kala, Bhopal' },
-    date: '2027-01-11T09:00:00+05:30', // sample date: confirm with the committee
+    date: '2027-01-12T09:00:00+05:30', // sample date: confirm with the committee
   },
 ];
 
