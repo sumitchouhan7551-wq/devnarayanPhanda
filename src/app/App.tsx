@@ -1,3 +1,4 @@
+
 import { useEffect, type ReactNode } from 'react';
 import { HashRouter, Routes, Route, Outlet, Navigate, useLocation } from 'react-router';
 import { Analytics } from '@vercel/analytics/react';
@@ -22,9 +23,9 @@ import { Footer } from './components/Footer';
 import { Chatbot } from './components/Chatbot';
 import { InstallPrompt } from './components/InstallPrompt';
 import { VirtualDiya } from './components/VirtualDiya';
-
 import { Admin } from './components/Admin';
 import { NoticeBar } from './components/NoticeBar';
+import { Jaap, JaapButton } from './components/Jaap';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -69,8 +70,8 @@ function Home() {
   return (
     <>
       <NoticeBar />
-
       <Hero />
+      <JaapButton />
       <VirtualDiya />
       <section className="py-10 bg-orange-50">
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-6">
@@ -92,8 +93,8 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="about" element={<Page><About /></Page>} />
-           <Route path="history" element={<Page><History defaultOpen /></Page>} />
-           <Route path="temple" element={<Page><Temple defaultOpen /></Page>} />
+            <Route path="history" element={<Page><History defaultOpen /></Page>} />
+            <Route path="temple" element={<Page><Temple defaultOpen /></Page>} />
             <Route path="aarti" element={<Page><Aarti defaultOpen /></Page>} />
             <Route path="panchang" element={<Page><section className="py-10 bg-orange-50"><div className="container mx-auto px-4 max-w-xl"><Panchang /></div></section></Page>} />
             <Route path="festivals" element={<Page><Festivals /></Page>} />
@@ -101,6 +102,7 @@ export default function App() {
             <Route path="gallery" element={<Page><Gallery /></Page>} />
             <Route path="guestbook" element={<Page><Guestbook /></Page>} />
             <Route path="diya" element={<Page><VirtualDiya /></Page>} />
+            <Route path="jaap" element={<Page><Jaap /></Page>} />
             <Route path="location" element={<Page><Location /></Page>} />
             <Route path="contact" element={<Page><Contact /></Page>} />
             <Route path="admin" element={<Page><Admin /></Page>} />
@@ -112,4 +114,3 @@ export default function App() {
     </LangProvider>
   );
 }
-
