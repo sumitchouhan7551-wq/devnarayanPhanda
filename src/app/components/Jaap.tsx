@@ -8,6 +8,31 @@ import { useLang } from '../i18n';
 const TOTAL = 108;
 const AUDIO = `${import.meta.env.BASE_URL}sitaram.mp3`;
 
+// Song's "सीताराम" sections in seconds: [startSec, endSec, countInSection]
+// Adjust these timestamps to match the exact start/end of each "सीताराम" block in your mp3
+const SECTIONS: Array<[number, number, number]> = [
+  [0, 14, 16],    // 0:00–0:14  ("सीताराम" x 16)
+  [26, 40, 16],   // 0:26–0:40  ("सीताराम" x 16)
+  [52, 66, 16],   // 0:52–1:06  ("सीताराम" x 16)
+  [78, 92, 16],   // 1:18–1:32  ("सीताराम" x 16)
+  [104, 118, 16], // 1:44–1:58  ("सीताराम" x 16)
+  [130, 144, 16], // 2:10–2:24  ("सीताराम" x 16)
+  [156, 166, 12], // 2:36–2:46  (remaining 12 to reach 108)
+];
+
+function getCountForTime(sec: number): number {
+  let done = 0;
+  for (const [start, end, n] of SECTIONS) {
+    if (sec < start) return done;
+    if (sec <= end) {
+      const progress = (sec - start) / (end - start);
+      return Math.min(TOTAL, done + Math.floor(progress * n));
+    }
+    done += n;
+  }
+  return Math.min(TOTAL, done);
+}
+
 export function JaapButton() {
   const on = useJaapOn();
   const { t } = useLang();
@@ -61,22 +86,15 @@ export function Jaap() {
     setCount(0);
   };
 
-  const handleEnded = () => {
-    setCount((c) => {
-      const next = c + 1;
-      if (next >= TOTAL) {
-        setPlaying(false);
-        return TOTAL;
-      }
-      const a = audio.current;
-      if (a) {
-        a.currentTime = 0;
-        a.play().catch((e) => {
-          if (e.name !== 'AbortError') setNoAudio(true);
-        });
-      }
-      return next;
-    });
+  const handleTimeUpdate = () => {
+    const a = audio.current;
+    if (!a) return;
+    const next = getCountForTime(a.currentTime);
+    setCount(next);
+    if (next >= TOTAL) {
+      a.pause();
+      setPlaying(false);
+    }
   };
 
   return (
@@ -87,7 +105,8 @@ export function Jaap() {
         ref={audio}
         src={AUDIO}
         preload="auto"
-        onEnded={handleEnded}
+        loop
+        onTimeUpdate={handleTimeUpdate}
         onError={() => setNoAudio(true)}
       />
 
