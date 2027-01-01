@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import { Play, Pause, RotateCcw } from 'lucide-react';
@@ -6,7 +7,7 @@ import { useJaapOn } from '../useJaap';
 import { useLang } from '../i18n';
 
 const TOTAL = 108;
-// One recording of a single "सीताराम", kept in public/
+const CHANT_MS = 1800; // 1.8 seconds per "सीताराम" (adjust if needed)
 const AUDIO = `${import.meta.env.BASE_URL}sitaram.mp3`;
 
 export function JaapButton() {
@@ -38,6 +39,22 @@ export function Jaap() {
     if (on === false) audio.current?.pause();
   }, [on]);
 
+  // Move the count and highlight one by one while audio is playing
+  useEffect(() => {
+    if (!playing || done) return;
+    const id = window.setInterval(() => {
+      setCount((c) => {
+        const next = c + 1;
+        if (next >= TOTAL) {
+          audio.current?.pause();
+          setPlaying(false);
+        }
+        return next;
+      });
+    }, CHANT_MS);
+    return () => window.clearInterval(id);
+  }, [playing, done]);
+
   if (on === null) return <div className="min-h-screen bg-[#1a0d08]" />;
   if (!on) return <Navigate to="/" replace />;
 
@@ -56,14 +73,6 @@ export function Jaap() {
     setPlaying(false);
   };
 
-  // The count moves only when a chant finishes, so voice and word stay together
-  const chanted = () => {
-    const next = count + 1;
-    setCount(next);
-    if (next >= TOTAL) setPlaying(false);
-    else play();
-  };
-
   const restart = () => {
     pause();
     if (audio.current) audio.current.currentTime = 0;
@@ -74,7 +83,7 @@ export function Jaap() {
     <section className="py-10 min-h-screen text-center bg-[#1a0d08] text-amber-100">
       <h2 className="text-4xl font-bold text-amber-300 mb-4">श्री सीताराम</h2>
 
-      <audio ref={audio} src={AUDIO} preload="auto" onEnded={chanted} onError={() => setNoAudio(true)} />
+      <audio ref={audio} src={AUDIO} preload="auto" loop onError={() => setNoAudio(true)} />
 
       <svg viewBox="0 0 400 400" className="w-full max-w-md mx-auto" aria-hidden="true">
         {Array.from({ length: TOTAL }, (_, i) => {
