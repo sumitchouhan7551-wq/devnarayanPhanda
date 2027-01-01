@@ -1,12 +1,14 @@
+
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router';
-import { Play, Pause, RotateCcw } from 'lucide-react';
+import { Play, Pause, RotateCcw, ArrowLeft, Share2, Volume2, VolumeX } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useJaapOn } from '../useJaap';
 import { useLang } from '../i18n';
 
 const TOTAL = 108;
 const AUDIO = `${import.meta.env.BASE_URL}sitaram.mp3`;
+const STATS_KEY = 'sitaram_jaap_stats_v1';
 
 // Song's "सीताराम" sections in seconds: [startSec, endSec, countInSection]
 // Adjust these timestamps to match the exact start/end of each "सीताराम" block in your mp3
@@ -19,6 +21,42 @@ const SECTIONS: Array<[number, number, number]> = [
   [130, 144, 16], // 2:10–2:24  ("सीताराम" x 16)
   [156, 166, 12], // 2:36–2:46  (remaining 12 to reach 108)
 ];
+
+type JaapStats = {
+  date: string;
+  todayMala: number;
+  totalMala: number;
+};
+
+function todayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function loadStats(): JaapStats {
+  const today = todayKey();
+  try {
+    const raw = localStorage.getItem(STATS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as JaapStats;
+      return {
+        date: today,
+        todayMala: parsed.date === today ? parsed.todayMala || 0 : 0,
+        totalMala: parsed.totalMala || 0,
+      };
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return { date: today, todayMala: 0, totalMala: 0 };
+}
+
+function saveStats(stats: JaapStats) {
+  try {
+    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 function getCountForTime(sec: number): number {
   let done = 0;
@@ -52,15 +90,67 @@ export function Jaap() {
   const still = useReducedMotion();
   const [count, setCount] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
   const [noAudio, setNoAudio] = useState(false);
+  const [stats, setStats] = useState<JaapStats>(() => loadStats());
   const audio = useRef<HTMLAudioElement | null>(null);
+  const wakeLock = useRef<{ release: () => Promise<void> } | null>(null);
+  const countedThisRound = useRef(false);
+  const prevCount = useRef(0);
   const done = count >= TOTAL;
 
-  useEffect(() => () => audio.current?.pause(), []);
-  // stop if admin hides the page while it is playing
+  // Pause audio & release wake lock on unmount
   useEffect(() => {
-    if (on === false) audio.current?.pause();
+    return () => {
+      audio.current?.pause();
+      wakeLock.current?.release().catch(() => {});
+    };
+  }, []);
+
+  // Stop if admin hides the page while it is playing
+  useEffect(() => {
+    if (on === false) {
+      audio.current?.pause();
+      wakeLock.current?.release().catch(() => {});
+    }
   }, [on]);
+
+  // Keep phone screen awake while playing
+  useEffect(() => {
+    const wl = (navigator as Navigator & { wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> } }).wakeLock;
+    if (playing && wl) {
+      wl.request('screen')
+        .then((lock) => {
+          wakeLock.current = lock;
+        })
+        .catch(() => {});
+    } else if (!playing && wakeLock.current) {
+      wakeLock.current.release().catch(() => {});
+      wakeLock.current = null;
+    }
+  }, [playing]);
+
+  // Gentle mobile vibration & mala completion tracking
+  useEffect(() => {
+    if (count > prevCount.current && count > 0) {
+      navigator.vibrate?.(20);
+    }
+    prevCount.current = count;
+
+    if (count >= TOTAL && !countedThisRound.current) {
+      countedThisRound.current = true;
+      setStats((prev) => {
+        const today = todayKey();
+        const next: JaapStats = {
+          date: today,
+          todayMala: (prev.date === today ? prev.todayMala : 0) + 1,
+          totalMala: prev.totalMala + 1,
+        };
+        saveStats(next);
+        return next;
+      });
+    }
+  }, [count]);
 
   if (on === null) return <div className="min-h-screen bg-[#1a0d08]" />;
   if (!on) return <Navigate to="/" replace />;
@@ -83,7 +173,15 @@ export function Jaap() {
   const restart = () => {
     pause();
     if (audio.current) audio.current.currentTime = 0;
+    countedThisRound.current = false;
+    prevCount.current = 0;
     setCount(0);
+  };
+
+  const toggleMute = () => {
+    const next = !muted;
+    setMuted(next);
+    if (audio.current) audio.current.muted = next;
   };
 
   const handleTimeUpdate = () => {
@@ -97,9 +195,50 @@ export function Jaap() {
     }
   };
 
+  const shareText = encodeURIComponent(
+    t(
+      `🙏 मैंने अभी 108 श्री सीताराम नाम जाप पूर्ण किया! (कुल माला: ${stats.totalMala})\nआप भी जुड़ें: ${window.location.href}`,
+      `🙏 I just completed 108 Shri Sitaram Naam Jaap! (Total Mala: ${stats.totalMala})\nJoin here: ${window.location.href}`
+    )
+  );
+
   return (
-    <section className="py-10 min-h-screen text-center bg-[#1a0d08] text-amber-100">
-      <h2 className="text-4xl font-bold text-amber-300 mb-4">श्री सीताराम</h2>
+    <section className="py-6 px-4 min-h-screen text-center bg-[#1a0d08] text-amber-100">
+      {/* Top bar with Back & Mute */}
+      <div className="max-w-md mx-auto flex items-center justify-between mb-2">
+        <Link
+          to="/"
+          aria-label={t('वापस जाएं', 'Back')}
+          className="inline-flex items-center gap-1.5 text-amber-300/90 hover:text-amber-200 text-sm px-3 py-1.5 rounded-full border border-amber-500/30"
+        >
+          <ArrowLeft size={16} />
+          {t('वापस', 'Back')}
+        </Link>
+
+        {!noAudio && (
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={muted ? t('आवाज़ चालू करें', 'Unmute') : t('मौन करें', 'Mute')}
+            className="inline-flex items-center gap-1.5 text-amber-300/90 hover:text-amber-200 text-sm px-3 py-1.5 rounded-full border border-amber-500/30"
+          >
+            {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+            {muted ? t('मौन', 'Muted') : t('आवाज़', 'Sound')}
+          </button>
+        )}
+      </div>
+
+      <h2 className="text-4xl font-bold text-amber-300 mb-2">श्री सीताराम</h2>
+
+      {/* Saved Mala Stats */}
+      <div className="max-w-xs mx-auto flex justify-center gap-6 text-xs text-amber-200/80 mb-2">
+        <span>
+          {t('आज की माला', "Today's Mala")}: <strong className="text-amber-300">{stats.todayMala}</strong>
+        </span>
+        <span>
+          {t('कुल माला', 'Total Mala')}: <strong className="text-amber-300">{stats.totalMala}</strong>
+        </span>
+      </div>
 
       <audio
         ref={audio}
@@ -225,7 +364,7 @@ export function Jaap() {
         {count} / {TOTAL}
       </p>
 
-      <div className="flex justify-center gap-3">
+      <div className="flex justify-center flex-wrap gap-3">
         <button
           type="button"
           onClick={noAudio ? () => setCount((c) => Math.min(TOTAL, c + 1)) : playing ? pause : play}
@@ -238,7 +377,24 @@ export function Jaap() {
         <button type="button" onClick={restart} aria-label={t('फिर से', 'Restart')} className="border border-amber-400 rounded-full p-3">
           <RotateCcw size={20} />
         </button>
+        {done && (
+          <a
+            href={`https://wa.me/?text=${shareText}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 bg-green-600 text-white font-bold px-6 py-3 rounded-full"
+          >
+            <Share2 size={18} />
+            {t('शेयर करें', 'Share')}
+          </a>
+        )}
       </div>
+
+      {done && (
+        <p className="mt-4 text-amber-300 font-medium">
+          {t('श्री सीताराम जाप पूर्ण हुआ 🙏', 'Shri Sitaram Jaap completed 🙏')}
+        </p>
+      )}
       {noAudio && <p className="mt-3 text-sm">{t('आवाज़ उपलब्ध नहीं है, बटन दबाकर जाप गिनें।', 'Audio is unavailable. Tap the button to count.')}</p>}
     </section>
   );
