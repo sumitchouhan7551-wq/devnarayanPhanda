@@ -93,8 +93,22 @@ export function Navigation() {
             e.preventDefault();
             scrollToSection('home');
         }} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-3 text-left">
-              <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center shrink-0 animate-[spin_10s_linear_infinite]">
-                <span className="text-white text-xl font-bold">ॐ</span>
+              <div className="relative flex items-center justify-center shrink-0">
+                {/* Rotating sunburst rays in the background */}
+                <div
+                  className={`pointer-events-none absolute w-48 h-48 rounded-full opacity-20 animate-[spin_40s_linear_infinite] ${isScrolled ? 'hidden' : ''}`}
+                  style={{
+                    background:
+                      'repeating-conic-gradient(from 0deg, rgba(255,255,255,0.6) 0deg 6deg, transparent 6deg 18deg)',
+                    maskImage: 'radial-gradient(circle, black 10%, transparent 70%)',
+                    WebkitMaskImage: 'radial-gradient(circle, black 10%, transparent 70%)',
+                  }}
+                />
+
+                {/* Static Om logo */}
+                <div className="relative z-10 w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center">
+                  <span className="text-white text-xl font-bold">ॐ</span>
+                </div>
               </div>
               <div>
                 <p className={`text-xl font-bold ${isScrolled ? 'text-orange-600' : 'text-white'}`}>
