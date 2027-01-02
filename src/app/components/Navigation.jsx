@@ -1,23 +1,29 @@
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X, Languages } from 'lucide-react';
+import { Menu, X, Languages, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLang } from '../i18n';
+import { useJaapOn } from '../useJaap';
 import { useNavigate } from 'react-router';
+
 export function Navigation() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
+    const [openGroup, setOpenGroup] = useState(null);
     const { t, toggle, lang } = useLang();
+    const jaapOn = useJaapOn();
     const navigate = useNavigate();
     const menuButtonRef = useRef(null);
     const closeButtonRef = useRef(null);
     const scrollTimerRef = useRef(null);
     const wasOpenRef = useRef(false);
+
     useEffect(() => {
         const handleScroll = () => setIsScrolled(window.scrollY > 50);
         handleScroll();
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
     useEffect(() => {
         if (isOpen) {
             wasOpenRef.current = true;
@@ -39,6 +45,7 @@ export function Navigation() {
             menuButtonRef.current?.focus();
         }
     }, [isOpen]);
+
     useEffect(() => {
         return () => {
             if (scrollTimerRef.current !== null) {
@@ -46,18 +53,30 @@ export function Navigation() {
             }
         };
     }, []);
+
     const scrollToSection = (id) => {
         setIsOpen(false);
         navigate(id === 'home' ? '/' : `/${id}`);
     };
+
     const navItems = [
         { id: 'home', icon: '🏠', label: t('होम', 'Home') },
         { id: 'about', icon: '🙏', label: t('परिचय', 'About') },
+        {
+            id: 'bhakti',
+            icon: '🕉️',
+            label: t('भक्ति', 'Devotion'),
+            children: [
+                { id: 'diya', icon: '🪔', label: t('दीप अर्पण', 'Offer a diya') },
+                ...(jaapOn ? [{ id: 'jaap', icon: '📿', label: t('108 नाम जाप', '108 Naam Jaap') }] : []),
+                // Add upcoming items here, e.g.:
+                // { id: 'chalisa', icon: '📖', label: t('चालीसा', 'Chalisa') },
+            ],
+        },
         { id: 'history', icon: '📜', label: t('इतिहास', 'History') },
         { id: 'temple', icon: '🛕', label: t('मंदिर', 'Temple') },
         { id: 'aarti', icon: '🪔', label: t('आरती', 'Aarti') },
         { id: 'gallery', icon: '🖼️', label: t('गैलरी', 'Gallery') },
-        { id: 'diya', icon: '🪔', label: t('दीप अर्पण', 'Offer a diya') },
         { id: 'festivals', icon: '🗓️', label: t('पर्व', 'Festivals') },
         { id: 'events', icon: '🎉', label: t('आयोजन', 'Events') },
         { id: 'guestbook', icon: '📝', label: t('अतिथि पुस्तिका', 'Guestbook') },
@@ -65,6 +84,7 @@ export function Navigation() {
         { id: 'location', icon: '📍', label: t('स्थान', 'Location') },
         { id: 'contact', icon: '📞', label: t('संपर्क', 'Contact') },
     ];
+
     return (<>
       <nav aria-label={t('मुख्य नेविगेशन', 'Primary navigation')} className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${isScrolled ? 'bg-white shadow-lg' : 'bg-gradient-to-b from-black/50 to-transparent'}`}>
         <div className="container mx-auto px-4">
@@ -114,10 +134,27 @@ export function Navigation() {
               </div>
 
               <div className="flex-1 overflow-y-auto py-3">
-                {navItems.map((item) => (<button key={item.id} type="button" onClick={() => scrollToSection(item.id)} className="flex items-center gap-3 w-full text-left px-6 py-3.5 text-base font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors">
-                    <span className="text-xl" aria-hidden="true">{item.icon}</span>
-                    {item.label}
-                  </button>))}
+                {navItems.map((item) => item.children ? (<div key={item.id}>
+                      <button type="button" onClick={() => setOpenGroup((g) => (g === item.id ? null : item.id))} aria-expanded={openGroup === item.id} className="flex items-center justify-between w-full text-left px-6 py-3.5 text-base font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors">
+                        <span className="flex items-center gap-3">
+                          <span className="text-xl" aria-hidden="true">{item.icon}</span>
+                          {item.label}
+                        </span>
+                        <ChevronDown size={18} className={`transition-transform duration-200 ${openGroup === item.id ? 'rotate-180' : ''}`}/>
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {openGroup === item.id && (<motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden bg-orange-50/50">
+                            {item.children.map((sub) => (<button key={sub.id} type="button" onClick={() => scrollToSection(sub.id)} className="flex items-center gap-3 w-full text-left pl-12 pr-6 py-3 text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-100/60 transition-colors">
+                                <span className="text-lg" aria-hidden="true">{sub.icon}</span>
+                                {sub.label}
+                              </button>))}
+                          </motion.div>)}
+                      </AnimatePresence>
+                    </div>) : (<button key={item.id} type="button" onClick={() => scrollToSection(item.id)} className="flex items-center gap-3 w-full text-left px-6 py-3.5 text-base font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors">
+                      <span className="text-xl" aria-hidden="true">{item.icon}</span>
+                      {item.label}
+                    </button>))}
               </div>
 
               <div className="p-4 border-t text-center text-sm text-orange-600">
