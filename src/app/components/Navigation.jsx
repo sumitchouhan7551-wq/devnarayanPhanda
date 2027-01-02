@@ -96,7 +96,7 @@ export function Navigation() {
               <div className="relative flex items-center justify-center shrink-0">
                 {/* Rotating sunburst rays in the background */}
          <div
-  className={`pointer-events-none absolute w-[900px] h-[900px] md:w-[1800px] md:h-[1800px] lg:w-[2600px] lg:h-[2600px] rounded-full animate-[spin_40s_linear_infinite] ${isScrolled ? 'hidden' : ''}`}
+  className={`pointer-events-none absolute w-[900px] h-[900px] rounded-full animate-[spin_40s_linear_infinite] ${isScrolled ? 'hidden' : ''}`}
   style={{
     background:
       'repeating-conic-gradient(from 0deg, rgba(255,255,255,0.5) 0deg 2deg, transparent 2deg 15deg)',
