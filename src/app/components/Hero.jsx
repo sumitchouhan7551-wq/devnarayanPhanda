@@ -19,6 +19,49 @@ export function Hero() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
         </motion.div>
 
+          {/* Floating orange jugnu (ember/firefly) particles */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden z-[1]">
+        {[
+          { left: '8%',  size: 5, delay: 0,   duration: 9 },
+          { left: '16%', size: 4, delay: 2.5, duration: 11 },
+          { left: '25%', size: 6, delay: 1,   duration: 10 },
+          { left: '34%', size: 4, delay: 4,   duration: 12 },
+          { left: '43%', size: 5, delay: 0.5, duration: 8.5 },
+          { left: '52%', size: 7, delay: 3,   duration: 11.5 },
+          { left: '61%', size: 4, delay: 1.5, duration: 9.5 },
+          { left: '70%', size: 6, delay: 4.5, duration: 10.5 },
+          { left: '78%', size: 5, delay: 2,   duration: 9 },
+          { left: '86%', size: 4, delay: 0.8, duration: 12 },
+          { left: '93%', size: 6, delay: 3.5, duration: 10 },
+          { left: '20%', size: 3, delay: 5,   duration: 13 },
+          { left: '48%', size: 3, delay: 6,   duration: 12.5 },
+          { left: '74%', size: 4, delay: 5.5, duration: 11 },
+        ].map((p, i) => (
+          <motion.span
+            key={i}
+            className="absolute bottom-[-10px] rounded-full bg-orange-400"
+            style={{
+              left: p.left,
+              width: p.size,
+              height: p.size,
+              boxShadow: '0 0 10px 3px rgba(251, 146, 60, 0.85)',
+            }}
+            animate={{
+              y: [0, -700],
+              x: [0, i % 2 === 0 ? 18 : -18, 0],
+              opacity: [0, 0.95, 0.6, 0],
+              scale: [0.6, 1.2, 0.8],
+            }}
+            transition={{
+              duration: p.duration,
+              delay: p.delay,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+          />
+        ))}
+      </div>
+
         {/* Content */}
         <div className="relative z-10 container mx-auto px-4 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
