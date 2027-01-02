@@ -95,14 +95,18 @@ export function Navigation() {
         }} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-3 text-left">
               <div className="relative flex items-center justify-center shrink-0">
                 {/* Rotating sunburst rays in the background */}
-          <div
-  className={`pointer-events-none absolute w-[900px] h-[900px] rounded-full opacity-20 animate-[spin_40s_linear_infinite] ${isScrolled ? 'hidden' : ''}`}
+         <div
+  className={`pointer-events-none absolute w-[900px] h-[900px] rounded-full animate-[spin_40s_linear_infinite] ${isScrolled ? 'hidden' : ''}`}
   style={{
     background:
-      'repeating-conic-gradient(from 0deg, rgba(255,255,255,0.6) 0deg 2deg, transparent 2deg 15deg)',
-    maskImage: 'radial-gradient(circle, black 10%, transparent 100%)',
-    WebkitMaskImage: 'radial-gradient(circle, black 10%, transparent 100%)',
+      'repeating-conic-gradient(from 0deg, rgba(255,255,255,0.5) 0deg 2deg, transparent 2deg 15deg)',
+    maskImage: 'radial-gradient(circle, black 5%, transparent 75%)',
+    WebkitMaskImage: 'radial-gradient(circle, black 5%, transparent 75%)',
   }}
+/>
+{/* Soft dark-to-white center glow */}
+<div
+  className={`pointer-events-none absolute w-48 h-48 rounded-full bg-white/25 blur-3xl animate-pulse ${isScrolled ? 'hidden' : ''}`}
 />
                 {/* Static Om logo */}
                 <div className="relative z-10 w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center">
